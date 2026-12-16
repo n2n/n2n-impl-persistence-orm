@@ -61,7 +61,7 @@ class FileSelection implements Selection {
 //			return new EagerValueBuilder(FileFactory::createFromInputStream(
 //					new ResourceStream($this->resource)));
 //		} catch (\InvalidArgumentException $e) {
-//			throw new CorruptedDataException(null, 0, $e);
+//			throw new CorruptedDataException(previous: $e);
 //		}
 	}
 }

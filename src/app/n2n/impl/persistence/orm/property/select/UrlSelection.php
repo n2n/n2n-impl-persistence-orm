@@ -50,7 +50,7 @@ class UrlSelection implements Selection {
 		try {
 			return new EagerValueBuilder(Url::build($this->value));
 		} catch (\InvalidArgumentException $e) {
-			throw new \InvalidArgumentException(null, 0, $e);
+			throw new \InvalidArgumentException(previous: $e);
 		}
 	}
 }

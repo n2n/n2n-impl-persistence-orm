@@ -53,7 +53,7 @@ class N2nLocaleSelection implements Selection {
 		try {
 			return new EagerValueBuilder(N2nLocale::build($this->value));
 		} catch (IllegalN2nLocaleFormatException $e) {
-			throw new CorruptedDataException(null, 0, $e);
+			throw new CorruptedDataException(previous: $e);
 		}
 	}
 

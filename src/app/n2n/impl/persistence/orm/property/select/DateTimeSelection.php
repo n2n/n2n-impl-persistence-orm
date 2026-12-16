@@ -51,7 +51,7 @@ class DateTimeSelection implements Selection {
 		try {
 			$parsed = $this->ormDialectConfig->parseDateTime($this->value);
 		} catch (\InvalidArgumentException $e) {
-			throw new CorruptedDataException(null, 0, $e);
+			throw new CorruptedDataException(previous: $e);
 		}
 
 		if ($parsed === null) {

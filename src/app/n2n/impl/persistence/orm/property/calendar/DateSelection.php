@@ -56,7 +56,7 @@ class DateSelection implements Selection {
 		try {
 			return new EagerValueBuilder(new Date($this->value));
 		} catch (DateParseException $e) {
-			throw new CorruptedDataException(null, 0, $e);
+			throw new CorruptedDataException(previous: $e);
 		}
 	}
 
