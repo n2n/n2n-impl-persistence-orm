@@ -49,7 +49,7 @@ class EnumSelection implements Selection {
 		try {
 			return new EagerValueBuilder(EnumUtils::backedToUnit($this->value, $this->enum));
 		} catch (\InvalidArgumentException $e) {
-			throw new CorruptedDataException(null, 0, $e);
+			throw new CorruptedDataException(previous: $e);
 		}
 	}
 
