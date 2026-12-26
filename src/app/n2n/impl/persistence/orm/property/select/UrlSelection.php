@@ -27,6 +27,8 @@ use n2n\persistence\PdoStatement;
 use n2n\persistence\orm\query\select\ValueBuilder;
 use n2n\persistence\orm\query\select\Selection;
 use n2n\persistence\orm\query\select\EagerValueBuilder;
+use n2n\util\ex\ParseException;
+use n2n\persistence\orm\CorruptedDataException;
 
 class UrlSelection implements Selection {
 	private $queryItem;
@@ -48,9 +50,9 @@ class UrlSelection implements Selection {
 	 */
 	public function createValueBuilder(): ValueBuilder {
 		try {
-			return new EagerValueBuilder(Url::build($this->value));
-		} catch (\InvalidArgumentException $e) {
-			throw new \InvalidArgumentException(previous: $e);
+			return new EagerValueBuilder(Url::parse($this->value));
+		} catch (ParseException$e) {
+			throw new CorruptedDataException(previous: $e);
 		}
 	}
 }
